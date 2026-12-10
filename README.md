@@ -2,7 +2,7 @@
 
 **视频号数据 API · 视频号视频搜索 · 视频号评论采集 · 视频号账号作品 · 视频号直播回放 · 视频号互动数据。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：15 个接口在线可用，一个 API Key 调用，按次计费（$0.015 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：18 个接口在线可用、1 个即将上线，一个 API Key 调用，按次计费（$0.015 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-wechat-channels-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-wechat-channels-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-wechat-channels-api)
 
@@ -10,10 +10,10 @@
 
 | 接口 | 说明 | 价格 | 路径 |
 |---|---|---|---|
-| [视频号视频搜索](https://okdata.online/zh/apis/wechat_channels/videos/search/?src=gh-wechat-channels-api) | 通过微信搜一搜按关键词搜视频号视频，可按相关、最新或最热排，可按发布时间筛选：描述、账号名称和头像、发布时间、时长和封面（url）。id 是 export/ 开头的加密 ID，传给 wechat_channels.videos.get 可以拿到视频、数字 ID 和账号 ID；它会过期，搜到后尽快用。 | $0.02 / 次 | `GET /v1/wechat_channels/videos/search` |
+| [视频号视频搜索](https://okdata.online/zh/apis/wechat_channels/videos/search/?src=gh-wechat-channels-api) | 通过微信搜一搜按关键词搜视频号视频，可按相关、最新或最热排，可按发布时间筛选：描述、账号名称和头像、发布时间、时长和封面（url）。点赞数常常没有，往往整页都没有，评论、转发和收藏数一直没有：这些字段返回 null，meta.unavailable 会列出来；要数字就用 wechat_channels.videos.get。id 是 export/ 开头的加密 ID，传给 wechat_channels.videos.get 可以拿到视频、数字 ID 和账号 ID；它会过期，搜到后尽快用。 | $0.02 / 次 | `GET /v1/wechat_channels/videos/search` |
 | [视频号账号搜索](https://okdata.online/zh/apis/wechat_channels/users/search/?src=gh-wechat-channels-api) | 通过微信搜一搜按名称找视频号账号：账号 ID（v2_…@finder）、名称、头像和认证主体。搜一搜通常只返回名称最匹配的那一个。 | $0.02 / 次 | `GET /v1/wechat_channels/users/search` |
 | [视频号账号信息](https://okdata.online/zh/apis/wechat_channels/users/get/?src=gh-wechat-channels-api) | 按账号 ID 取视频号账号：名称、签名、头像、IP 属地、作品数、累计直播时长和关联的公众号。微信不公开时，粉丝数和获赞数为 null。 | $0.02 / 次 | `GET /v1/wechat_channels/users/get` |
-| [视频号账号作品](https://okdata.online/zh/apis/wechat_channels/users/videos/list/?src=gh-wechat-channels-api) | 账号发布的视频，从新到旧，每页约 15 条：描述、发布时间、点赞、评论、转发和收藏、时长。url 是视频文件地址（已加密，用同一次返回的 ext.decode_key 解密）。 | $0.02 / 次 | `GET /v1/wechat_channels/users/videos/list` |
+| [视频号账号作品](https://okdata.online/zh/apis/wechat_channels/users/videos/list/?src=gh-wechat-channels-api) | 账号发布的视频，从新到旧，每页约 15 条：描述、发布时间、点赞、评论、转发和收藏、时长。url 是视频文件地址（已加密，用同一次返回的 ext.decode_key 解密）。 | $0.04 / 次 | `GET /v1/wechat_channels/users/videos/list` |
 | [视频号作品详情](https://okdata.online/zh/apis/wechat_channels/videos/get/?src=gh-wechat-channels-api) | 按作品 ID、搜索结果的 export/ 加密 ID 或分享链接取一个视频：描述、作者（含账号 ID）、发布时间、点赞、评论、转发、收藏和位置。url 是视频文件地址（已加密，用同一次返回的 ext.decode_key 解密）。 | $0.02 / 次 | `GET /v1/wechat_channels/videos/get` |
 | [视频号作品评论](https://okdata.online/zh/apis/wechat_channels/videos/comments/list/?src=gh-wechat-channels-api) | 视频的一级评论，按热度排：内容、评论者、点赞、回复数、发布时间和 IP 属地。 | $0.015 / 次 | `GET /v1/wechat_channels/videos/comments/list` |
 | [视频号评论回复](https://okdata.online/zh/apis/wechat_channels/comments/replies/list/?src=gh-wechat-channels-api) | 按评论 ID 和所在作品 ID 取一级评论下的回复：内容、回复者、点赞、发布时间和 IP 属地。 | $0.015 / 次 | `GET /v1/wechat_channels/comments/replies/list` |
@@ -22,9 +22,13 @@
 | [视频号账号合集](https://okdata.online/zh/apis/wechat_channels/users/collections/list/?src=gh-wechat-channels-api) | 视频号账号公开的全部合集，一次返回：名称、简介、封面、视频数和最近更新时间。合集的 id 传给 wechat_channels.collections.videos.list 取里面的视频。 | $0.02 / 次 | `GET /v1/wechat_channels/users/collections/list` |
 | [视频号合集视频](https://okdata.online/zh/apis/wechat_channels/collections/videos/list/?src=gh-wechat-channels-api) | 视频号合集里的视频，按合集自己的顺序（从最早的开始），每页 20 条：描述、账号、发布时间、点赞、评论、转发和收藏、时长。url 是视频文件地址（已加密，用同一次返回的 ext.decode_key 解密）。 | $0.02 / 次 | `GET /v1/wechat_channels/collections/videos/list` |
 | [视频号作品互动数据](https://okdata.online/zh/apis/wechat_channels/videos/metrics/?src=gh-wechat-channels-api) | 按作品 ID 取视频号作品最近的数字：点赞、评论、转发和收藏，带作品描述和发布账号。数字可能是几小时前的，ext.counted_at 写明取数时间。比取整个作品（wechat_channels.videos.get）便宜。 | $0.015 / 次 | `GET /v1/wechat_channels/videos/metrics` |
-| [视频号账号信息（备用版）（备用版）](https://okdata.online/zh/apis/wechat_channels/backup/users/get/?src=gh-wechat-channels-api) | wechat_channels.users.get 的备用版：参数和返回相同，不给作品数。 | $0.03 / 次 | `GET /v1/wechat_channels/backup/users/get` |
-| [视频号账号作品（备用版）（备用版）](https://okdata.online/zh/apis/wechat_channels/backup/users/videos/list/?src=gh-wechat-channels-api) | wechat_channels.users.videos.list 的备用版：参数和返回相同，每页 15 条（正在直播时第一条是直播）。 | $0.06 / 次 | `GET /v1/wechat_channels/backup/users/videos/list` |
-| [视频号视频搜索（备用版）（备用版）](https://okdata.online/zh/apis/wechat_channels/backup/videos/search/?src=gh-wechat-channels-api) | wechat_channels.videos.search 的备用版：参数和返回相同，另带评论数和转发数（没有收藏数）。 | $0.15 / 次 | `GET /v1/wechat_channels/backup/videos/search` |
+| [互选视频号达人搜索（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/search/?src=gh-wechat-channels-api) | 在腾讯互选里按昵称搜视频号达人，或直接浏览：粉丝量级、类目和报价。 | 即将上线 | `GET /v1/wechat_channels/huxuan/creators/search` |
+| [互选视频号达人详情（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/get/?src=gh-wechat-channels-api) | 腾讯互选里一位视频号达人给广告主看的资料：粉丝、类目、近期表现和报价。 | $0.086 / 次 | `GET /v1/wechat_channels/huxuan/creators/get` |
+| [互选视频号达人作品（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/videos/list/?src=gh-wechat-channels-api) | 互选视频号达人在一段日期内的视频：正文、封面、播放、点赞、评论、转发和收藏；可选全部、互选订单、热门或个人作品。 | $0.143 / 次 | `GET /v1/wechat_channels/huxuan/creators/videos/list` |
+| [互选视频号视频数据（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/videos/get/?src=gh-wechat-channels-api) | 按 export ID 取腾讯互选里一条视频号视频的数据：播放、点赞、评论、转发和收藏。 | $0.086 / 次 | `GET /v1/wechat_channels/huxuan/videos/get` |
+| [互选视频号热门内容（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/videos/trending/?src=gh-wechat-channels-api) | 腾讯互选的视频号月度热门内容榜，可按类目，按互动、播放、点赞、评论或转发排序。 | $0.086 / 次 | `GET /v1/wechat_channels/huxuan/videos/trending` |
+| [视频号开播状态](https://okdata.online/zh/apis/wechat_channels/live/users/get/?src=gh-wechat-channels-api) | 按账号 ID 查视频号此刻是否在直播。在播时带直播 ID、标题、开播时间、点赞数、累计观看人数和封面。以往的直播见 wechat_channels.users.live_replays.list。 | $0.02 / 次 | `GET /v1/wechat_channels/live/users/get` |
+| [视频号直播间详情](https://okdata.online/zh/apis/wechat_channels/live/rooms/get/?src=gh-wechat-channels-api) | 按直播 ID（wechat_channels.live.users.get 返回的 id）取视频号直播间：是否还在播、开播时间、点赞数、主播和封面，直播结束后还有回放观看人数。微信在这里标为「在线」的数其实是开播以来进过直播间的累计人数，所以放在 total_viewers；此刻在线的人数微信不给，viewers 为 null。微信查不到的直播 ID 返回 not_found，照常收费。 | $0.02 / 次 | `GET /v1/wechat_channels/live/rooms/get` |
 
 ## 快速开始
 
@@ -95,7 +99,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata WeChat Channels API: 15 live endpoints behind one API key, pay per call from $0.015, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-wechat-channels-api, docs at https://okdata.online/apis/?src=gh-wechat-channels-api, MCP at https://okdata.online/mcp/?src=gh-wechat-channels-api.
+Examples for the okdata WeChat Channels API: 18 live endpoints behind one API key, pay per call from $0.015, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-wechat-channels-api, docs at https://okdata.online/apis/?src=gh-wechat-channels-api, MCP at https://okdata.online/mcp/?src=gh-wechat-channels-api.
 
 ## License
 
