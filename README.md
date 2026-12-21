@@ -2,7 +2,7 @@
 
 **视频号数据 API · 视频号视频搜索 · 视频号评论采集 · 视频号账号作品 · 视频号直播回放 · 视频号互动数据。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：18 个接口在线可用、1 个即将上线，一个 API Key 调用，按次计费（$0.022 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：18 个接口在线可用，一个 API Key 调用，按次计费（$0.022 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-wechat-channels-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-wechat-channels-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-wechat-channels-api)
 
@@ -22,7 +22,6 @@
 | [视频号账号合集](https://okdata.online/zh/apis/wechat_channels/users/collections/list/?src=gh-wechat-channels-api) | 视频号账号公开的全部合集，一次返回：名称、简介、封面、视频数和最近更新时间。合集的 id 传给 wechat_channels.collections.videos.list 取里面的视频。 | $0.022 / 次 | `GET /v1/wechat_channels/list/user_collections` |
 | [视频号合集视频](https://okdata.online/zh/apis/wechat_channels/collections/videos/list/?src=gh-wechat-channels-api) | 视频号合集里的视频，按合集自己的顺序（从最早的开始），每页 20 条：描述、账号、发布时间、点赞、评论、转发和收藏、时长。url 是视频文件地址（已加密，用同一次返回的 ext.decode_key 解密）。 | $0.022 / 次 | `GET /v1/wechat_channels/list/collection_videos` |
 | [视频号作品互动数据](https://okdata.online/zh/apis/wechat_channels/videos/metrics/?src=gh-wechat-channels-api) | 按作品 ID 取视频号作品最近的数字：点赞、评论、转发和收藏，带作品描述和发布账号。数字可能是几小时前的，ext.counted_at 写明取数时间。比取整个作品（wechat_channels.videos.get）便宜。 | $0.022 / 次 | `GET /v1/wechat_channels/metrics/video` |
-| [互选视频号达人搜索（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/search/?src=gh-wechat-channels-api) | 在腾讯互选里按昵称搜视频号达人，或直接浏览：粉丝量级、类目和报价。 | 即将上线 | `GET /v1/wechat_channels/huxuan/creators/search` |
 | [互选视频号达人详情（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/get/?src=gh-wechat-channels-api) | 腾讯互选里一位视频号达人给广告主看的资料：粉丝、类目、近期表现和报价。 | $0.095 / 次 | `GET /v1/wechat_channels/huxuan/creators/get` |
 | [互选视频号达人作品（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/creators/videos/list/?src=gh-wechat-channels-api) | 互选视频号达人在一段日期内的视频：正文、封面、播放、点赞、评论、转发和收藏；可选全部、互选订单、热门或个人作品。 | $0.19 / 次 | `GET /v1/wechat_channels/huxuan/creators/videos/list` |
 | [互选视频号视频数据（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/videos/get/?src=gh-wechat-channels-api) | 按 export ID 取腾讯互选里一条视频号视频的数据：播放、点赞、评论、转发和收藏。 | $0.095 / 次 | `GET /v1/wechat_channels/huxuan/videos/get` |
