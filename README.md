@@ -2,7 +2,7 @@
 
 **视频号数据 API · 视频号视频搜索 · 视频号评论采集 · 视频号账号作品 · 视频号直播回放 · 视频号互动数据。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：18 个接口在线可用，一个 API Key 调用，按次计费（$0.022 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-wechat-channels-api) 的微信视频号接口示例：21 个接口在线可用，一个 API Key 调用，按次计费（$0.022 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-wechat-channels-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-wechat-channels-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-wechat-channels-api)
 
@@ -28,6 +28,9 @@
 | [互选视频号热门内容（腾讯互选）](https://okdata.online/zh/apis/wechat_channels/huxuan/videos/trending/?src=gh-wechat-channels-api) | 腾讯互选的视频号月度热门内容榜，可按类目，按互动、播放、点赞、评论或转发排序。 | $0.095 / 次 | `GET /v1/wechat_channels/huxuan/videos/trending` |
 | [视频号开播状态](https://okdata.online/zh/apis/wechat_channels/live/users/get/?src=gh-wechat-channels-api) | 按账号 ID 查视频号此刻是否在直播。在播时带直播 ID、标题、开播时间、点赞数、累计观看人数和封面。以往的直播见 wechat_channels.users.live_replays.list。 | $0.022 / 次 | `GET /v1/wechat_channels/live/users/get` |
 | [视频号直播间详情](https://okdata.online/zh/apis/wechat_channels/live/rooms/get/?src=gh-wechat-channels-api) | 按直播 ID（wechat_channels.live.users.get 返回的 id）取视频号直播间：是否还在播、开播时间、点赞数、主播和封面，直播结束后还有回放观看人数。微信在这里标为「在线」的数其实是开播以来进过直播间的累计人数，所以放在 total_viewers；此刻在线的人数微信不给，viewers 为 null。微信查不到的直播 ID 返回 not_found，照常收费。 | $0.022 / 次 | `GET /v1/wechat_channels/live/rooms/get` |
+| [视频号号内搜索](https://okdata.online/zh/apis/wechat_channels/users/videos/search/?src=gh-wechat-channels-api) | 在一个视频号内按关键词搜它发过的视频：每条带文案、封面、发布时间、时长和点赞数。账号用视频号 ID（v2_…@finder）指定，可从 wechat_channels.search.users 取得。视频 ID（export/…）过一段时间会失效。 | $0.022 / 次 | `GET /v1/wechat_channels/search/user_videos` |
+| [视频号视频文件地址](https://okdata.online/zh/apis/wechat_channels/videos/media/get/?src=gh-wechat-channels-api) | 按分享链接取视频号视频的下载地址：视频文件（MP4）、封面和标题。链接带签名，几小时内会失效，取到后请尽快下载。 | $0.022 / 次 | `GET /v1/wechat_channels/get/video_media` |
+| [视频号视频转文字](https://okdata.online/zh/apis/wechat_channels/videos/transcript/get/?src=gh-wechat-channels-api) | 按分享链接取视频号视频里说的话：全文和带时间的分段，由视频声音转写。一般 10 到 60 秒出结果，长视频更久；没有人声的视频返回空文本。 | $0.19 / 次 | `GET /v1/wechat_channels/get/video_transcript` |
 
 ## 快速开始
 
@@ -98,7 +101,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata WeChat Channels API: 18 live endpoints behind one API key, pay per call from $0.022, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-wechat-channels-api, docs at https://okdata.online/apis/?src=gh-wechat-channels-api, MCP at https://okdata.online/mcp/?src=gh-wechat-channels-api.
+Examples for the okdata WeChat Channels API: 21 live endpoints behind one API key, pay per call from $0.022, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-wechat-channels-api, docs at https://okdata.online/apis/?src=gh-wechat-channels-api, MCP at https://okdata.online/mcp/?src=gh-wechat-channels-api.
 
 ## License
 
